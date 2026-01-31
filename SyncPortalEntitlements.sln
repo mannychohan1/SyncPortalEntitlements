@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SyncPortalEntitlements", "SyncPortalEntitlements", "{DA4BDD28-6BDE-331E-B39A-534E953E3C1F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FFCDCEB4-1706-E536-0B14-7D8076891FC1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SyncPortalEntitlements", "SyncPortalEntitlements\src\SyncPortalEntitlements\SyncPortalEntitlements.csproj", "{A18F185A-5D28-1B1A-935C-381BFF671257}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{59A6DC87-9F2E-8F63-617E-9E8AD25FF87D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SyncPortalEntitlements.Tests", "SyncPortalEntitlements\test\SyncPortalEntitlements.Tests\SyncPortalEntitlements.Tests.csproj", "{E07267F8-C1E0-21A7-B1CC-96C0A52930EE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A18F185A-5D28-1B1A-935C-381BFF671257}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A18F185A-5D28-1B1A-935C-381BFF671257}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A18F185A-5D28-1B1A-935C-381BFF671257}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A18F185A-5D28-1B1A-935C-381BFF671257}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E07267F8-C1E0-21A7-B1CC-96C0A52930EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E07267F8-C1E0-21A7-B1CC-96C0A52930EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E07267F8-C1E0-21A7-B1CC-96C0A52930EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E07267F8-C1E0-21A7-B1CC-96C0A52930EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{FFCDCEB4-1706-E536-0B14-7D8076891FC1} = {DA4BDD28-6BDE-331E-B39A-534E953E3C1F}
+		{A18F185A-5D28-1B1A-935C-381BFF671257} = {FFCDCEB4-1706-E536-0B14-7D8076891FC1}
+		{59A6DC87-9F2E-8F63-617E-9E8AD25FF87D} = {DA4BDD28-6BDE-331E-B39A-534E953E3C1F}
+		{E07267F8-C1E0-21A7-B1CC-96C0A52930EE} = {59A6DC87-9F2E-8F63-617E-9E8AD25FF87D}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BEE1D233-4428-479D-8BB9-7C226A6477B6}
+	EndGlobalSection
+EndGlobal
