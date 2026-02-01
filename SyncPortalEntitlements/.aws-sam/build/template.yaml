@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SyncPortalEntitlements Lambda
+Parameters:
+  Env:
+    Type: String
+    AllowedValues:
+    - dev
+    - prod
+    Default: dev
+  SfConsumerKey:
+    Type: String
+    Description: Salesforce consumer key per environment
+  AWSDBUrl:
+    Type: String
+    Description: AWS Database connection string
+Resources:
+  SyncPortalEntitlementsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName:
+        Fn::Sub: sync-portal-entitlements-${Env}
+      Runtime: dotnet8
+      Handler: SyncPortalEntitlements::SyncPortalEntitlements.Function::FunctionHandler
+      CodeUri: SyncPortalEntitlementsFunction
+      Environment:
+        Variables:
+          env:
+            Ref: Env
+          sf_consumer_key:
+            Ref: SfConsumerKey
+          db_connection_string:
+            Ref: AWSDBUrl
+    Metadata:
+      SamResourceId: SyncPortalEntitlementsFunction

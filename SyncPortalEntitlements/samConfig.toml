@@ -1,0 +1,13 @@
+version = 0.1
+
+[dev.deploy.parameters]
+stack_name = "sync-portal-entitlements-dev"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "Env=dev SfConsumerKey=12 AWSDBUrl=DevDbUrl"
+
+[prod.deploy.parameters]
+stack_name = "sync-portal-entitlements-prod"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "Env=prod SfConsumerKey=34 AWSDBUrl=ProdDbUrl"
