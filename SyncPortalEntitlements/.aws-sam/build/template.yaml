@@ -14,6 +14,9 @@ Parameters:
   AWSDBUrl:
     Type: String
     Description: AWS Database connection string
+  SFJwtSecretName:
+    Type: String
+    Description: Name of SalesforceJWTConfig variable in AWS Secrets Manager
 Resources:
   SyncPortalEntitlementsFunction:
     Type: AWS::Serverless::Function
@@ -23,13 +26,18 @@ Resources:
       Runtime: dotnet8
       Handler: SyncPortalEntitlements::SyncPortalEntitlements.Function::FunctionHandler
       CodeUri: SyncPortalEntitlementsFunction
+      Timeout: 15
+      MemorySize: 256
+      Role: arn:aws:iam::651706744825:role/role-sfdc-jwt-maker
       Environment:
         Variables:
-          env:
+          ENV:
             Ref: Env
-          sf_consumer_key:
+          SF_CONSUMER_KEY:
             Ref: SfConsumerKey
-          db_connection_string:
+          DB_CONNECTION_STRING:
             Ref: AWSDBUrl
+          SF_JWT_SECRET_NAME:
+            Ref: SFJwtSecretName
     Metadata:
       SamResourceId: SyncPortalEntitlementsFunction

@@ -18,16 +18,53 @@ public class Function
     /// <param name="input">The event for the Lambda function handler to process.</param>
     /// <param name="context">The ILambdaContext that provides methods for logging and describing the Lambda environment.</param>
     /// <returns></returns>
-    public string FunctionHandler(string input, ILambdaContext context)
+    public async Task<string> FunctionHandler(string input, ILambdaContext context)
     {
         const string service = "SyncPortalEntitlements";
-        var env = Environment.GetEnvironmentVariable("env") ?? "unknown";
+        var env = Environment.GetEnvironmentVariable("ENV") ?? "unknown";
 
         using var timer = new ExecutionTimer();
 
         LambdaLogHelper.LogStart(context, service, env);
+
+        try
+        {    
+            LambdaLogHelper.LogSuccess(
+                    context,
+                    service,
+                    env,
+                    timer.ElapsedMilliseconds);
             
-        return input.ToUpper();
+            var secretName = Environment.GetEnvironmentVariable("SF_JWT_SECRET_NAME");
+        
+            if (string.IsNullOrWhiteSpace(secretName))
+            {
+                throw new Exception("Missing Salesforce environment variables");
+            }
+
+            var secretJson = await Utils.SecretLoader.GetSecretAsync(secretName);
+
+            using var doc = JsonDocument.Parse(secretJson);
+            var root = doc.RootElement;
+
+            var consumerKey = root.GetProperty("consumerKey").GetString();
+            var integrationUsername = root.GetProperty("integrationUsername").GetString();
+            var aud = root.GetProperty("aud").GetString();
+            var privateKeyPem = root.GetProperty("privateKeyPem").GetString();
+
+            return input.ToUpper();
+        }
+        catch(Exception ex)
+        {
+           LambdaLogHelper.LogFailure(
+                    context,
+                    service,
+                    env,
+                    ex,
+                    timer.ElapsedMilliseconds);
+
+                throw; // critical: mark Lambda invocation as failed 
+        }
     }
 
     private static void Log(ILambdaContext context, object payload)
