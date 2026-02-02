@@ -4,10 +4,10 @@ version = 0.1
 stack_name = "sync-portal-entitlements-dev"
 region = "us-east-1"
 capabilities = "CAPABILITY_IAM"
-parameter_overrides = "Env=dev SfConsumerKey=12 AWSDBUrl=DevDbUrl SFJwtSecretName=SalesforceJWTConfig"
+parameter_overrides = "Env=dev SfConsumerKey=12 AWSDBUrl=portal/mysql/connectionstring SFJwtSecretName=SalesforceJWTConfig"
 
 [prod.deploy.parameters]
 stack_name = "sync-portal-entitlements-prod"
 region = "us-east-1"
 capabilities = "CAPABILITY_IAM"
-parameter_overrides = "Env=prod SfConsumerKey=34 AWSDBUrl=ProdDbUrl SFJwtSecretName=SalesforceJWTConfig"
+parameter_overrides = "Env=prod SfConsumerKey=34 AWSDBUrl=portal/mysql/connectionstring SFJwtSecretName=SalesforceJWTConfig"

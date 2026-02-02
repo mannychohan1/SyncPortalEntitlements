@@ -35,7 +35,7 @@ Resources:
             Ref: Env
           SF_CONSUMER_KEY:
             Ref: SfConsumerKey
-          DB_CONNECTION_STRING:
+          DB_CONN_SECRET_NAME:
             Ref: AWSDBUrl
           SF_JWT_SECRET_NAME:
             Ref: SFJwtSecretName
